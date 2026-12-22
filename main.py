@@ -1,29 +1,34 @@
 import os
 
-RECIPE = """Golden Pear, inspired by J'adore (not Dior's formula): one 100ml bottle. Fragrance oil per note; 1g scale, 3 glass cups, spoon, funnel, spray bottle. Tare each cup.
-Top: pear 1g, melon 1g, magnolia 1g, peach 1g, mandarin 1g, bergamot 1g.
-Heart: jasmine 2g, lily-of-the-valley 1g, tuberose 1g, freesia 1g, rose 1g, orchid 1g, plum 1g, violet 1g.
-Base: musk 2g, vanilla 1g, cedar 1g, blackberry 1g, plus 80g perfumer's alcohol. 20g oils to 80g alcohol is a wearable eau de parfum; jasmine and musk lead, tuberose, violet and blackberry only tint it.
-Stir the base, then stir in the heart a spoon at a time. Add the top last, pour in the alcohol, shake 30 seconds and funnel into the bottle.
-Seal, label and rest it in a dark cupboard 4 weeks, shaking every few days. Patch test before wearing: dab inside one elbow, wait 24 hours, and skip it if skin itches or reddens. Keep from eyes and flames."""
+ENTRY = """Golden Hour, a J'adore-inspired 30 ml spray (about 13% oils)
+Fragrance oils for the named notes, FCF bergamot if possible. One dropper, 79 drops in all.
+Base: musk 8 drops, vanilla 5, cedar 3, blackberry 3.
+Heart: jasmine 9, lily-of-the-valley 6, rose 5, freesia 4, orchid 3, plum 3, tuberose 2, violet 1 (both low: they shout).
+Top: mandarin 6, pear 5, bergamot 5, magnolia 5, melon 3, peach 3.
+Count the base into a clean 30 ml spray bottle and swirl. Add the heart, swirl, then the top, and fill to the 30 ml line with perfumer's alcohol (about 26 ml). Cap, shake 20 seconds, label with the date.
+Rest 3 weeks in a dark cupboard, shaking every few days, until the alcohol edge softens and jasmine settles into the musk: one scent, not fruit over flowers.
+Patch test: one spray inside the elbow, wait 24 hours, skip it if skin itches or reddens. Keep off broken skin.
+"""
+
+
+def write_to(folder):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 def main():
     targets = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        targets.append(os.path.join(env_dir, "entry.txt"))
-    targets.append("/output/entry.txt")
-    targets.append(os.path.join("output", "entry.txt"))
-    for path in targets:
+        targets.append(env_dir)
+    targets.append("/output")
+    targets.append(os.path.join(os.getcwd(), "output"))
+    for folder in targets:
         try:
-            folder = os.path.dirname(path)
-            if folder:
-                os.makedirs(folder, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(RECIPE)
+            write_to(folder)
         except OSError:
-            continue
+            pass
 
 
 if __name__ == "__main__":
